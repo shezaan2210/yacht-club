@@ -1,0 +1,44 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import '@fontsource-variable/geist';
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, serif;
+  --color-accent: #93c5fd;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0f172a; /* slate-900 */
+  color: white;
+  overflow: hidden;
+}
+
+/* Base custom classes to match spec */
+.font-serif {
+  font-family: var(--font-serif);
+  text-transform: uppercase;
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Staggered Menu List Counters */
+.menu-list {
+  counter-reset: menu-item;
+}
+.menu-item {
+  counter-increment: menu-item;
+}
+.menu-item::before {
+  content: "0" counter(menu-item) " ";
+  font-size: 0.875rem; /* 14px */
+  vertical-align: super;
+  color: var(--color-accent);
+  margin-right: 12px;
+}
